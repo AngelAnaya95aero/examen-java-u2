@@ -33,9 +33,14 @@ public class Main {
                 continue;
             }
 
-            costo = (tipo == 1) ? 30 + (8 * peso)
-                    : (tipo == 2) ? 50 + (12 * peso)
-                    : 80 + (20 * peso);
+            if (tipo == 1) {
+                costo = 30 + (8 * peso);
+            }else if (tipo == 2) {
+                costo = 50 + (12 * peso);
+            } else {
+                costo = 80 + (20 * peso);
+
+            }
 
             do {
                 System.out.print("¿Fragil? (1.Si, 2.No): ");
@@ -47,11 +52,18 @@ public class Main {
                 fragiles++;
             }
 
-            aceptados++;
-            recaudado += costo;
-            if (costo > masAlto) masAlto = costo;
+            String nombreTipo = "";
+            if (tipo == 1) {
+                nombreTipo = "Local";
+            }else if (tipo ==2) {
+                nombreTipo = "Nacional";
+            }else if (tipo ==3) {
+                nombreTipo = "Express";
+            }
 
-            System.out.println("--- ACEPTADO ---");
+
+
+            System.out.println("ACEPTADO");
             System.out.println("Tipo: " + (tipo == 1 ? "Local" : tipo == 2 ? "Nacional" : "Express"));
             System.out.println("Peso: " + peso + " kg | Fragil: " + (fragil == 1 ? "Si" : "No"));
             System.out.println("Total a pagar: $" + costo);
